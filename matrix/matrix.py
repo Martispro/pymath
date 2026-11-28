@@ -7,6 +7,15 @@ class matrix:
     def at(i, j):
         return self.values[i][j]
 
+    def __getitem__(self, index):
+        return self.values[index]
+
+    def __setitem__(self, index, value):
+        self.values[index] = value
+
+    def __delitem__(self, index):
+        self.values[index] = [0]*self.ncols
+
     def row(i):
         return self.values[i]
 
@@ -20,6 +29,9 @@ class matrix:
 
     def __add__(self, otro):
         if isinstance(otro, matrix):
+            if sefl.nrows != otro.nrows and self.ncols != otro.ncols:
+                raise ValueError("Both matrix must be same dimension.")
+            
             C = matrix([[0] * self.ncols] * self.nrows)
             for row in range(self.nrows):
                 for col in range(self.ncols):
@@ -32,8 +44,93 @@ class matrix:
             for row in range(self.nrows):
                 for col in range(self.ncols):
                     C.values[row][col] = self.values[row][col] + otro
+
+            return C
         else:
             raise ValueError(f"Error when adding a matrix with a {type(otro)}")
 
     def __radd__(self, otro):
         return self.__add__(otro)
+
+    def __sub__(self, otro):
+        if isinstance(otro, matrix):
+            if sefl.nrows != otro.nrows and self.ncols != otro.ncols:
+                raise ValueError("Both matrix must be same dimension.")
+            
+            C = matrix([[0] * self.ncols] * self.nrows)
+            for row in range(self.nrows):
+                for col in range(self.ncols):
+                    C.values[row][col] = self.values[row][col] - otro.values[row][col]
+
+            return C
+        elif isinstance(otro, float) or isinstance(otro, int):
+            C = matrix([[0] * self.ncols] * self.nrows)
+            
+            for row in range(self.nrows):
+                for col in range(self.ncols):
+                    C.values[row][col] = self.values[row][col] - otro
+
+            return C
+        else:
+            raise ValueError(f"Error when adding a matrix with a {type(otro)}")
+
+    def __rsub__(self, otro):
+        return self.__sub__(otro)
+
+    def __mul__(self, otro):
+        if isinstance(otro, int) or isinstance(otro, float):
+            C = matrix([[0] * self.ncols] * self.nrows)
+
+            for i in range(self.nrows):
+                for j in range(self.ncols):
+                    C.values[i][j] = self.values[i][j] * otro
+
+            return C
+        
+        elif isinstance(otro, matrix):
+            if self.ncols != otro.nrows:
+                raise ValueError(f"Cannot multiply a {self.nrows}x{self.ncols} matrix with a {otro.nrows}x{otro.ncols} matrix")
+            
+            C = matrix([[0] * self.ncols] * self.nrows)
+            for i in range(self.nrows):
+                for j in range(otro.ncols):
+                    for index in range(self.ncols):
+                        C.values[i][j] += self.values[i][index] * otro.values[index][j]
+
+            return C
+
+        else:
+            raise ValueError(f"Cannot multiply a matrix with a {type(otro)}")
+
+    def __rmul__(self, otro):
+        if isinstance(otro, int) or isinstance(otro, float):
+            return self.__mul__(otro)
+        
+        elif isinstance(otro, matrix):
+            if otro.ncols != self.nrows:
+                raise ValueError(f"Cannot multiply a {self.nrows}x{self.ncols} matrix with a {otro.nrows}x{otro.ncols} matrix")
+            
+            C = matrix([[0] * self.ncols] * self.nrows)
+            for i in range(otro.nrows):
+                for j in range(self.ncols):
+                    for index in range(otro.ncols):
+                        C.values[i][j] += otro.values[i][index] * self.values[index][j]
+
+            return C
+
+        else:
+            raise ValueError(f"Cannot multiply a matrix with a {type(otro)}")
+
+    def transpose(self):
+        C = matrix([[0] * self.ncols] * self.nrows)
+
+        for i in range(self.nrows):
+            for j in range(self.ncols):
+                C.values[i][j] = self.values[j][i]
+
+        return C
+
+    def inverse(self):
+        C = matrix([[0] * self.ncols] * self.nrows)
+
+        pass
