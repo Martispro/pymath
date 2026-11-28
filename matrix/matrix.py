@@ -1,3 +1,5 @@
+from ._utilities import *
+
 class matrix:
     def __init__(self, values: list[list]):
         self.values = values
@@ -27,19 +29,34 @@ class matrix:
 
         return column
 
+    def rows(self):
+        return self.values
+
+    def cols(self):
+        columns = []
+        column = []
+
+        for i in range(self.nrows):
+            for j in range(self.ncols):
+                column.append(self.values[j][i])
+            columns.append(column)
+            column = []
+        
+        return columns
+
     def __add__(self, otro):
         if isinstance(otro, matrix):
             if sefl.nrows != otro.nrows and self.ncols != otro.ncols:
                 raise ValueError("Both matrix must be same dimension.")
             
-            C = matrix([[0] * self.ncols] * self.nrows)
+            C = matrix([[0] * self.ncols for _ in range(self.nrows)])
             for row in range(self.nrows):
                 for col in range(self.ncols):
                     C.values[row][col] = self.values[row][col] + otro.values[row][col]
 
             return C
         elif isinstance(otro, float) or isinstance(otro, int):
-            C = matrix([[0] * self.ncols] * self.nrows)
+            C = matrix([[0] * self.ncols for _ in range(self.nrows)])
             
             for row in range(self.nrows):
                 for col in range(self.ncols):
@@ -57,14 +74,14 @@ class matrix:
             if sefl.nrows != otro.nrows and self.ncols != otro.ncols:
                 raise ValueError("Both matrix must be same dimension.")
             
-            C = matrix([[0] * self.ncols] * self.nrows)
+            C = matrix([[0] * self.ncols for _ in range(self.nrows)])
             for row in range(self.nrows):
                 for col in range(self.ncols):
                     C.values[row][col] = self.values[row][col] - otro.values[row][col]
 
             return C
         elif isinstance(otro, float) or isinstance(otro, int):
-            C = matrix([[0] * self.ncols] * self.nrows)
+            C = matrix([[0] * self.ncols for _ in range(self.nrows)])
             
             for row in range(self.nrows):
                 for col in range(self.ncols):
@@ -79,7 +96,7 @@ class matrix:
 
     def __mul__(self, otro):
         if isinstance(otro, int) or isinstance(otro, float):
-            C = matrix([[0] * self.ncols] * self.nrows)
+            C = matrix([[0] * self.ncols for _ in range(self.nrows)])
 
             for i in range(self.nrows):
                 for j in range(self.ncols):
@@ -91,7 +108,7 @@ class matrix:
             if self.ncols != otro.nrows:
                 raise ValueError(f"Cannot multiply a {self.nrows}x{self.ncols} matrix with a {otro.nrows}x{otro.ncols} matrix")
             
-            C = matrix([[0] * self.ncols] * self.nrows)
+            C = matrix([[0] * otro.ncols for _ in range(self.nrows)])
             for i in range(self.nrows):
                 for j in range(otro.ncols):
                     for index in range(self.ncols):
@@ -110,7 +127,7 @@ class matrix:
             if otro.ncols != self.nrows:
                 raise ValueError(f"Cannot multiply a {self.nrows}x{self.ncols} matrix with a {otro.nrows}x{otro.ncols} matrix")
             
-            C = matrix([[0] * self.ncols] * self.nrows)
+            C = matrix([[0] * otro.ncols for _ in range(self.nrows)])
             for i in range(otro.nrows):
                 for j in range(self.ncols):
                     for index in range(otro.ncols):
@@ -122,7 +139,7 @@ class matrix:
             raise ValueError(f"Cannot multiply a matrix with a {type(otro)}")
 
     def transpose(self):
-        C = matrix([[0] * self.ncols] * self.nrows)
+        C = matrix([[0] * self.ncols for _ in range(self.nrows)])
 
         for i in range(self.nrows):
             for j in range(self.ncols):
@@ -131,6 +148,28 @@ class matrix:
         return C
 
     def inverse(self):
-        C = matrix([[0] * self.ncols] * self.nrows)
+        C = matrix([[0] * self.ncols for _ in range(self.nrows)])
 
         pass
+
+    def __repr__(self):
+        return "\n".join(map(str, self.values))
+
+class zero_matrix(matrix):
+    def __init__(self, rows, columns):
+        self.nrows = rows
+        self.ncols = columns
+        self.values = [[0]*columns]*rows
+
+    def inverse(self):
+        raise ValueError("Zero matrix cannot be inverted")
+
+class identity(matrix):
+    def __init__(self, dimension):
+        self.nrows = dimension
+        self.ncols = dimension
+        self.dimension = dimension
+        self.values = identity_values(dimension)
+
+    def inverse(self):
+        return self
