@@ -1,4 +1,4 @@
-def identity_values(dimension: int):
+def _identity_values(dimension: int):
     value = []
     for i in range(dimension):
         value.append([0]*i)

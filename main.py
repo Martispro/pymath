@@ -1,4 +1,4 @@
-from matrix.matrix import *
+from matrix import *
 
 a = matrix([[1, 2], [3, 4]])
 b = identity(2)

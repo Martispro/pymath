@@ -1,4 +1,4 @@
-from ._utilities import *
+from ._utilities import _identity_values
 
 class matrix:
     def __init__(self, values: list[list]):
@@ -169,7 +169,7 @@ class identity(matrix):
         self.nrows = dimension
         self.ncols = dimension
         self.dimension = dimension
-        self.values = identity_values(dimension)
+        self.values = _identity_values(dimension)
 
     def inverse(self):
         return self
