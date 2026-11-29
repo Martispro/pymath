@@ -138,6 +138,9 @@ class matrix:
         else:
             raise ValueError(f"Cannot multiply a matrix with a {type(otro)}")
 
+    def __neg__(self):
+        return self.__mul__(-1)
+
     def transpose(self):
         C = matrix([[0] * self.ncols for _ in range(self.nrows)])
 
@@ -152,14 +155,20 @@ class matrix:
 
         pass
 
-    def __repr__(self):
+    def __invert__(self):
+        return self.inverse()
+
+    def __str__(self):
         return "\n".join(map(str, self.values))
+
+    def __repr__(self):
+        return f"Matrix({self.values})"
 
 class zero_matrix(matrix):
     def __init__(self, rows, columns):
         self.nrows = rows
         self.ncols = columns
-        self.values = [[0]*columns]*rows
+        self.values = [[0]*columns for _ in range(rows)]
 
     def inverse(self):
         raise ValueError("Zero matrix cannot be inverted")
