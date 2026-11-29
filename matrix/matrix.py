@@ -47,6 +47,7 @@ class matrix:
         return columns
 
     def __add__(self, otro):
+        from .vector import vector
         if isinstance(otro, matrix):
             if sefl.nrows != otro.nrows and self.ncols != otro.ncols:
                 raise ValueError("Both matrix must be same dimension.")
@@ -57,6 +58,20 @@ class matrix:
                     C.values[row][col] = self.values[row][col] + otro.values[row][col]
 
             return C
+
+        elif isinstance(otro, vector):
+            if otro.dimension != self.ncols:
+                raise ValueError("Matrix must be same dimension as the vector")
+            elif self.nrows != 1:
+                raise ValueError("Matrix must be only one row")
+
+            C = matrix([0]*otro.dimension)
+
+            for i in range(otro.dimension):
+                C.values[0][i] = self.values[0][i] + otro.values[i]
+
+            return C
+
         elif isinstance(otro, float) or isinstance(otro, int):
             C = matrix([[0] * self.ncols for _ in range(self.nrows)])
             
@@ -69,7 +84,13 @@ class matrix:
             return NotImplemented
 
     def __radd__(self, otro):
-        return self.__add__(otro)
+        from .vector import vector
+        if isinstance(otro, matrix) or isinstance(otro, float) or isinstance(otro, int):
+            return self.__add__(otro)
+        elif isinstance(otro, vector):
+            return otro.__add__(self)
+        else:
+            return NotImplemented
 
     def __sub__(self, otro):
         if isinstance(otro, matrix):

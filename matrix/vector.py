@@ -44,6 +44,7 @@ class vector:
             return NotImplemented
 
     def __radd__(self, otro):
+        from .matrix import matrix
         if isinstance(otro, vector):
             return self.__add__(otro)
         elif isinstance(otro, matrix):
