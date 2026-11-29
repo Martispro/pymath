@@ -6,7 +6,9 @@ class matrix:
         self.ncols = len(values[0])
         self.nrows = len(values)
 
-    def at(i, j):
+    def at(i, j = None):
+        if j is None:
+            return self.values[i]
         return self.values[i][j]
 
     def __getitem__(self, index):
@@ -64,7 +66,7 @@ class matrix:
 
             return C
         else:
-            raise ValueError(f"Error when adding a matrix with a {type(otro)}")
+            return NotImplemented
 
     def __radd__(self, otro):
         return self.__add__(otro)
@@ -89,7 +91,7 @@ class matrix:
 
             return C
         else:
-            raise ValueError(f"Error when adding a matrix with a {type(otro)}")
+            return NotImplemented
 
     def __rsub__(self, otro):
         return self.__sub__(otro)
@@ -117,7 +119,7 @@ class matrix:
             return C
 
         else:
-            raise ValueError(f"Cannot multiply a matrix with a {type(otro)}")
+            return NotImplemented
 
     def __rmul__(self, otro):
         if isinstance(otro, int) or isinstance(otro, float):
@@ -136,7 +138,7 @@ class matrix:
             return C
 
         else:
-            raise ValueError(f"Cannot multiply a matrix with a {type(otro)}")
+            return NotImplemented
 
     def __neg__(self):
         return self.__mul__(-1)
