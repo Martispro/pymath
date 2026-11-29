@@ -131,3 +131,8 @@ class vector:
 
         else:
             return NotImplemented
+
+class zero_vector(vector):
+    def __init__(self, dimension):
+        self.dimension = dimension
+        self.values = [0]*dimension
