@@ -93,6 +93,7 @@ class matrix:
             return NotImplemented
 
     def __sub__(self, otro):
+        from .vector import vector
         if isinstance(otro, matrix):
             if sefl.nrows != otro.nrows and self.ncols != otro.ncols:
                 raise ValueError("Both matrix must be same dimension.")
@@ -111,13 +112,32 @@ class matrix:
                     C.values[row][col] = self.values[row][col] - otro
 
             return C
+        elif isinstance(otro, vector):
+            if otro.dimension != self.ncols:
+                raise ValueError("Matrix must be same dimension as the vector")
+            elif self.nrows != 1:
+                raise ValueError("Matrix must be only one row")
+
+            C = matrix([0]*otro.dimension)
+
+            for i in range(otro.dimension):
+                C.values[0][i] = self.values[0][i] - otro.values[i]
+
+            return C
         else:
             return NotImplemented
 
     def __rsub__(self, otro):
-        return self.__sub__(otro)
+        from .vector import vector
+        if isinstance(otro, matrix) or isinstance(otro, float) or isinstance(otro, int):
+            return self.__sub__(otro)
+        elif isinstance(otro, vector):
+            return otro.__sub__(self)
+        else:
+            return NotImplemented
 
     def __mul__(self, otro):
+        from .vector import vector
         if isinstance(otro, int) or isinstance(otro, float):
             C = matrix([[0] * self.ncols for _ in range(self.nrows)])
 
@@ -139,24 +159,31 @@ class matrix:
 
             return C
 
+        elif isinstance(otro, vector):
+            if self.ncols != otro.dimension:
+                raise ValueError("Incompatible dimensions between the matrix and the vector")
+            
+            C = matrix([0]*self.ncols)
+
+            for i in range(self.ncols):
+                for index in range(self.ncols):
+                    C.values[0][i] += self.values[i][index] * otro.value[index]
+
+            return C
+
         else:
             return NotImplemented
 
     def __rmul__(self, otro):
+        from .vector import vector
         if isinstance(otro, int) or isinstance(otro, float):
             return self.__mul__(otro)
         
         elif isinstance(otro, matrix):
-            if otro.ncols != self.nrows:
-                raise ValueError(f"Cannot multiply a {self.nrows}x{self.ncols} matrix with a {otro.nrows}x{otro.ncols} matrix")
-            
-            C = matrix([[0] * otro.ncols for _ in range(self.nrows)])
-            for i in range(otro.nrows):
-                for j in range(self.ncols):
-                    for index in range(otro.ncols):
-                        C.values[i][j] += otro.values[i][index] * self.values[index][j]
+            return otro.__mul__(self)
 
-            return C
+        elif isinstance(otro, vector):
+            return otro.__mul__(self)
 
         else:
             return NotImplemented
