@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run PyMath",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pymath.main",
+            "cwd": "${workspaceFolder}/..",
+            "console": "integratedTerminal"
+        }
+    ]
+}
