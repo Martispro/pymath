@@ -52,7 +52,7 @@ class vector:
         else:
             return NotImplemented
 
-    def _sub__(self, otro):
+    def __sub__(self, otro):
         from .matrix import matrix
         if isinstance(otro, vector):
             if self.dimension != otro.dimension:
@@ -131,6 +131,9 @@ class vector:
 
         else:
             return NotImplemented
+
+    def __neg__(self):
+        return self.__mul__(-1)
 
     def __str__(self):
         return f"({", ".join(map(str, self.values))})"
