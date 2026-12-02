@@ -49,8 +49,8 @@ def simple_calc(num1, num2, simbol):
 #Corregir casos como a+b*!c+d para que se contemple el ! como un elemento de mayor prioridad que la multiplicación: corregido
 #Cuando entra el + en el stack todos los elementos de mayor prioridad deben salir hasta solo lo de menor prioridad: corregido
 def infix_postfix(funcion: str) -> str:
-   operaciones = "+-*/()!"
-   priority = {"+": (2, 1), "-": (2, 1), "*": (3, 1), "/": (3, 1), "(": (0, 1), "!": (4, 1)}
+   operaciones = "+-*/()"
+   priority = {"+": (2, 1), "-": (2, 1), "*": (3, 1), "/": (3, 1), "(": (0, 1)}
    postfix = ""
    operationStack = ""
 
