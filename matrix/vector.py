@@ -20,7 +20,7 @@ class vector:
 
         if isinstance(otro, vector):
             if self.dimension != otro.dimension:
-                raise ValueError("Bpth vectors must be same dimension.")
+                raise ValueError("Both vectors must be same dimension.")
             
             C = vector([0]*self.dimension)
             for i in range(self.dimension):
@@ -131,6 +131,12 @@ class vector:
 
         else:
             return NotImplemented
+
+    def __str__(self):
+        return f"({", ".join(map(str, self.values))})"
+
+    def __repr__(self):
+        return f"Vector({self.values})"
 
 class zero_vector(vector):
     def __init__(self, dimension):
