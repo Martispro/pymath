@@ -1,1 +1,2 @@
-from matrix import *
+from .matrix import *
+from .function import *
