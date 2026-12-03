@@ -95,10 +95,10 @@ def infix_postfix(strfuncion: str) -> list:
    return postfix
 
 # Pre: The function must be in postfix notation
-def evaluate(function: str) -> int:
+def evaluate(function: list) -> int:
    resul = []
 
-   for simbol in postfixFunction:
+   for simbol in function:
        if not simbol in operaciones:
            resul.append(simbol)
        else:
