@@ -1,4 +1,4 @@
-def _substitute(expresion:list, values: dict) -> list:
+def _substitute(expresion: list, values: dict) -> list:
     resul = []
 
     for i in expresion:

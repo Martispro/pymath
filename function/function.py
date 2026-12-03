@@ -27,3 +27,6 @@ class function:
 
     def __str__(self):
         return f"{", ".join(self.variables)} -> {self.expresion}"
+
+    def __repr__(self):
+        return f"function({self.expresion} with respect to {self.variables})"
