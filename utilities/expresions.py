@@ -1,7 +1,7 @@
 import string
 
 __all__ = [
-    "operaciones"
+    "operaciones",
     "normalice",
     "simple_calc",
     "infix_postfix",
