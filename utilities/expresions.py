@@ -8,7 +8,7 @@ __all__ = [
     "evaluate"
 ]
 
-operaciones = "+-*/()"
+operaciones = ["+", "-", "*", "/", "(", ")"]
 
 def str_list(function: str) -> list:
     resul = []
@@ -18,9 +18,11 @@ def str_list(function: str) -> list:
             resul.append(element)
             resul.append(simbol)
             element = ""
-            continue
-        
-        element += simbol
+        else:
+            element += simbol
+
+    if element:
+        resul.append(element)
 
     return resul
 
@@ -81,24 +83,24 @@ def infix_postfix(strfuncion: str) -> list:
                    operationStack = operationStack[operationStack.find("(")+1:]
                    continue
                elif simbol == "(":
-                   operationStack = operationStack.insert(0, simbol)
+                   operationStack.insert(0, simbol)
                    continue
                elif priority[simbol][0] <= priority[operationStack[0]][0]:
                    while operationStack and priority[simbol][0] < priority[operationStack[0]][0]:
                        postfix.append(operationStack[0])
                        operationStack = operationStack[1:]
 
-           operationStack = operationStack.insert(0, simbol)
+           operationStack.insert(0, simbol)
 
-   postfix.append(operationStack)
+   postfix.extend(operationStack)
 
    return postfix
 
 # Pre: The function must be in postfix notation
-def evaluate(function: list) -> int:
+def evaluate(funcion: list) -> int:
    resul = []
 
-   for simbol in function:
+   for simbol in funcion:
        if not simbol in operaciones:
            resul.append(simbol)
        else:
