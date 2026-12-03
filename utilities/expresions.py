@@ -1,11 +1,28 @@
 import string
 
 __all__ = [
+    "operaciones"
     "normalice",
     "simple_calc",
     "infix_postfix",
     "evaluate"
 ]
+
+operaciones = "+-*/()"
+
+def str_list(function: str) -> list:
+    resul = []
+    element = ""
+    for simbol in function:
+        if simbol in operaciones:
+            resul.append(element)
+            resul.append(simbol)
+            element = ""
+            continue
+        
+        element += simbol
+
+    return resul
 
 def normalice(function):
    normaliced_function = ""
@@ -48,50 +65,49 @@ def simple_calc(num1, num2, simbol):
 
 #Corregir casos como a+b*!c+d para que se contemple el ! como un elemento de mayor prioridad que la multiplicación: corregido
 #Cuando entra el + en el stack todos los elementos de mayor prioridad deben salir hasta solo lo de menor prioridad: corregido
-def infix_postfix(funcion: str) -> str:
-   operaciones = "+-*/()!"
-   priority = {"+": (2, 1), "-": (2, 1), "*": (3, 1), "/": (3, 1), "(": (0, 1), "!": (4, 1)}
-   postfix = ""
-   operationStack = ""
+def infix_postfix(strfuncion: str) -> list:
+   funcion = str_list(strfuncion)
+   priority = {"+": (2, 1), "-": (2, 1), "*": (3, 1), "/": (3, 1), "(": (0, 1)}
+   postfix = []
+   operationStack = []
 
    for simbol in funcion:
        if not simbol in operaciones:
-           postfix += simbol
+           postfix.append(simbol)
        else:
            if operationStack:
                if simbol == ")":
-                   postfix += operationStack[:operationStack.find("(")]
+                   postfix.append(operationStack[:operationStack.find("(")])
                    operationStack = operationStack[operationStack.find("(")+1:]
                    continue
                elif simbol == "(":
-                   operationStack = simbol + operationStack
+                   operationStack = operationStack.insert(0, simbol)
                    continue
                elif priority[simbol][0] <= priority[operationStack[0]][0]:
                    while operationStack and priority[simbol][0] < priority[operationStack[0]][0]:
-                       postfix += operationStack[0]
+                       postfix.append(operationStack[0])
                        operationStack = operationStack[1:]
 
-           operationStack = simbol + operationStack
+           operationStack = operationStack.insert(0, simbol)
 
-   postfix += operationStack
+   postfix.append(operationStack)
 
    return postfix
 
+# Pre: The function must be in postfix notation
 def evaluate(function: str) -> int:
-   operaciones = "+-*/()"
-   postfixFunction = infix_postfix(function)
-   resul = ""
+   resul = []
 
    for simbol in postfixFunction:
        if not simbol in operaciones:
-           resul += simbol
+           resul.append(simbol)
        else:
            a = resul[len(resul)-1]
-           resul = resul[:-1]
+           resul.pop()
 
            b = resul[len(resul)-1]
-           resul = resul[:-1]
+           resul.pop()
 
-           resul += str(simple_calc(int(b), int(a), simbol))
+           resul.append(str(simple_calc(int(b), int(a), simbol)))
 
-   return int(resul)
+   return int(resul[0])
