@@ -1,10 +1,6 @@
 from .temp_obj import *
 from ..utilities import simple_calc
 
-#Usar objetos temporales del tipo 3*x+2 -> +(*(3, x), 2) siedno *(x, 3) un objeto temporal
-#intermedio facil de evaluar y que se crea siguiendo la gerarquia de operaciones que 
-#python aplica al evaluar
-
 __all__ = [
     "var",
 ]
@@ -61,6 +57,7 @@ class var:
         else:
             raise ValueError(f"Error while elevating a {type(other)} wih the avriable {self.name}")
 
+#Temporal object that saves the expresion created by a vaiable and can evalueate it
 class temp:
     def __init__(self, operation, element1, element2):
         self.operation = operation
