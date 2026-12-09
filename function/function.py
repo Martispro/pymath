@@ -6,7 +6,22 @@ __all__ = [
     "function"
 ]
 
-class strfunction:
+class Function:
+    def __call__(self, *values):
+        if len(values) != len(self.variables):
+            raise ValueError("the number of parameters is incorrect.")
+
+        substitutions = {key: value for key, value in zip(self.variables, values)}
+
+        return self.eval(substitutions)
+
+    def __str__(self):
+        return f"{", ".join(self.variables)} -> {self.expresion}"
+
+    def __repr__(self):
+        return f"function({self.expresion} with respect to {self.variables})"
+
+class strfunction(Function):
     def __init__(self, expresion: str, variables: list):
         self.expresion = normalice(expresion.replace(" ", ""))
         try:
@@ -24,21 +39,7 @@ class strfunction:
 
         return evaluate(_substitute(expresion=self.postfix, values=values))
 
-    def __call__(self, *values):
-        if len(values) != len(self.variables):
-            raise ValueError("the number of parameters is incorrect.")
-
-        substitutions = {key: value for key, value in zip(self.variables, values)}
-
-        return self.eval(substitutions)
-
-    def __str__(self):
-        return f"{", ".join(self.variables)} -> {self.expresion}"
-
-    def __repr__(self):
-        return f"function({self.expresion} with respect to {self.variables})"
-
-class exfunction:
+class exfunction(Function):
     def __init__(self, expresion: Expresion, variables: list):
         self.expresion = expresion
         self.variables = [i.name for i in variables]
@@ -51,20 +52,6 @@ class exfunction:
             raise ValueError("There are more values than variables in the function.")
 
         return self.expresion.eval(values)
-
-    def __call__(self, *values):
-        if len(values) != len(self.variables):
-            raise ValueError("the number of parameters is incorrect.")
-
-        substitutions = {key: value for key, value in zip(self.variables, values)}
-
-        return self.eval(substitutions)
-
-    def __str__(self):
-        return f"{", ".join(self.variables)} -> {self.expresion}"
-
-    def __repr__(self):
-        return f"function({self.expresion} with respect to {self.variables})"
 
 def function(expresion, *variables):
     if len(variables) < 1:
