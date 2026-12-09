@@ -11,12 +11,15 @@ b = identity(2)
 c = matrix([[1, 2, 3]])
 d = vector([1, 2, 3])
 
-f = function("3*x+2", ["x"])
-g = function("3*x*y + x + y", ["x", "y"])
+f = function("3*x+2", "x")
+g = function("3*x*y + x + y", "x", "y")
+h = function(3*x + 3, x)
 
 print(f)
+print(h)
 print("La función f en 5 vale: ", f(5))
 print("La función g en 1 y 2 vale: ", g(1, 2))
+print("La funcion h en 6:", h(6))
 print(evaluate(infix_postfix("3*2+1")))
 print()
 
