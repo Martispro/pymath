@@ -9,7 +9,7 @@ def var_accepted(object):
     return isinstance(object, int) or isinstance(object, float)
 
 def temp_accepted(object):
-    return isinstance(object, int) or isinstance(object, float) or isinstance(object, temp)
+    return isinstance(object, int) or isinstance(object, float) or isinstance(object, Expresion)
 
 class var:
     def __init__(self, name: str):
@@ -17,48 +17,54 @@ class var:
 
     def __add__(self, other):
         if var_accepted(other):
-            return temp("+", self, other)
+            return Expresion("+", self, other)
         else:
-            raise ValueError(f"Error while adding a {type(other)} wih the avriable {self.name}")
+            return NotImplemented
 
     def __radd__(self, other):
         return self.__add__(other=other)
 
     def __sub__(self, other):
         if var_accepted(other):
-            return temp("-", self, other)
+            return Expresion("-", self, other)
         else:
-            raise ValueError(f"Error while substracting a {type(other)} wih the avriable {self.name}")
+            return NotImplemented
 
     def __rsub__(self, other):
         return self.__sub__(other=other)
 
     def __mul__(self, other):
         if var_accepted(other):
-            return temp("*", self, other)
+            return Expresion("*", self, other)
         else:
-            raise ValueError(f"Error while multipliing a {type(other)} wih the avriable {self.name}")
+            return NotImplemented
 
     def __rmul__(self, other):
         return self.__mul__(other=other)
 
     def __truediv__(self, other):
         if var_accepted(other):
-            return temp("/", self, other)
+            return Expresion("/", self, other)
         else:
-            raise ValueError(f"Error while dividing a {type(other)} wih the avriable {self.name}")
+            return NotImplemented
 
     def __rtruediv__(self, other):
         return self.__truediv__(other=other)
 
     def __pow__(self, other):
         if var_accepted(other):
-            return temp("**", self, other)
+            return Expresion("**", self, other)
         else:
-            raise ValueError(f"Error while elevating a {type(other)} wih the avriable {self.name}")
+            return NotImplemented
 
-#Temporal object that saves the expresion created by a vaiable and can evalueate it
-class temp:
+    def __str__(self):
+        return self.name
+
+    def __repr__(self):
+        return f"Variable({self.name})"
+
+#Expresion object that saves the expresion created by a vaiable and can evalueate it
+class Expresion:
     def __init__(self, operation, element1, element2):
         self.operation = operation
         self.a = element1
@@ -67,10 +73,10 @@ class temp:
     def eval(self, values: dict):
         a, b = self.a, self.b
 
-        if isinstance(self.a, temp):
+        if isinstance(self.a, Expresion):
             a = self.a.eval(values=values)
 
-        if isinstance(self.b, temp):
+        if isinstance(self.b, Expresion):
             b = self.b.eval(values=values)
 
         if isinstance(self.a, var):
@@ -83,36 +89,42 @@ class temp:
     
     def __add__(self, other):
         if temp_accepted(other):
-            return temp("+", self, other)
+            return Expresion("+", self, other)
         else:
-            raise ValueError(f"Error while adding a {type(other)} with a temp object")
+            return NotImplemented
 
     def __radd__(self, other):
         return self.__add__(other)
 
     def __sub__(self, other):
         if temp_accepted(other):
-            return temp("-", self, other)
+            return Expresion("-", self, other)
         else:
-            raise ValueError(f"Error while substracting a {type(other)} with a temp object")
+            return NotImplemented
 
     def __rsub__(self, other):
         return self.__sub__(other)
 
     def __mul__(self, other):
         if temp_accepted(other):
-            return temp("*", self, other)
+            return Expresion("*", self, other)
         else:
-            raise ValueError(f"Error while mult a {type(other)} with a temp object")
+            return NotImplemented
 
     def __rmul__(self, other):
         return self.__mul__(other)
 
     def __truediv__(self, other):
         if temp_accepted(other):
-                    return temp("/", self, other)
+                    return Expresion("/", self, other)
         else:
-            raise ValueError(f"Error while dividing a {type(other)} with a temp object")
+            return NotImplemented
 
     def __rtruediv__(self, other):
         return self.__truediv__(other)
+
+    def __str__(self):
+        return f"{self.a} {self.operation} {self.b}"
+
+    def __repr__(self):
+        return f"Expreison({self.operation}({self.a}, {self.b}))"
