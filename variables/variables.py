@@ -101,7 +101,7 @@ class Expresion:
             a = values[self.a.name]
 
         if isinstance(self.b, var):
-            b = values[self.a.name]
+            b = values[self.b.name]
 
         return simple_calc(a, b, self.operation)
     
@@ -154,6 +154,8 @@ class Expresion:
             return NotImplemented
 
     def __str__(self):
+        if self.operation in ["*", "/", "**"]:
+            return f"{self.a}{self.operation}{self.b}"
         return f"{self.a} {self.operation} {self.b}"
 
     def __repr__(self):
