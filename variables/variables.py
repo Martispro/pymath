@@ -22,7 +22,10 @@ class var:
             return NotImplemented
 
     def __radd__(self, other):
-        return self.__add__(other=other)
+        if var_accepted(other):
+            return Expresion("+", other, self)
+        else:
+            return NotImplemented
 
     def __sub__(self, other):
         if var_accepted(other):
@@ -31,7 +34,10 @@ class var:
             return NotImplemented
 
     def __rsub__(self, other):
-        return self.__sub__(other=other)
+        if var_accepted(other):
+            return Expresion("-", other, self)
+        else:
+            return NotImplemented
 
     def __mul__(self, other):
         if var_accepted(other):
@@ -40,8 +46,11 @@ class var:
             return NotImplemented
 
     def __rmul__(self, other):
-        return self.__mul__(other=other)
-
+        if var_accepted(other):
+            return Expresion("*", other, self)
+        else:
+            return NotImplemented
+        
     def __truediv__(self, other):
         if var_accepted(other):
             return Expresion("/", self, other)
@@ -49,11 +58,20 @@ class var:
             return NotImplemented
 
     def __rtruediv__(self, other):
-        return self.__truediv__(other=other)
+        if var_accepted(other):
+            return Expresion("/", other, self)
+        else:
+            return NotImplemented
 
     def __pow__(self, other):
         if var_accepted(other):
             return Expresion("**", self, other)
+        else:
+            return NotImplemented
+
+    def __rpow__(self, other):
+        if var_accepted(other):
+            return Expresion("**", other, self)
         else:
             return NotImplemented
 
@@ -94,7 +112,10 @@ class Expresion:
             return NotImplemented
 
     def __radd__(self, other):
-        return self.__add__(other)
+        if temp_accepted(other):
+            return Expresion("+", other, self)
+        else:
+            return NotImplemented
 
     def __sub__(self, other):
         if temp_accepted(other):
@@ -103,7 +124,10 @@ class Expresion:
             return NotImplemented
 
     def __rsub__(self, other):
-        return self.__sub__(other)
+        if temp_accepted(other):
+            return Expresion("-", other, self)
+        else:
+            return NotImplemented
 
     def __mul__(self, other):
         if temp_accepted(other):
@@ -112,7 +136,10 @@ class Expresion:
             return NotImplemented
 
     def __rmul__(self, other):
-        return self.__mul__(other)
+        if temp_accepted(other):
+            return Expresion("*", other, self)
+        else:
+            return NotImplemented
 
     def __truediv__(self, other):
         if temp_accepted(other):
@@ -121,7 +148,10 @@ class Expresion:
             return NotImplemented
 
     def __rtruediv__(self, other):
-        return self.__truediv__(other)
+        if temp_accepted(other):
+            return Expresion("/", other, self)
+        else:
+            return NotImplemented
 
     def __str__(self):
         return f"{self.a} {self.operation} {self.b}"
