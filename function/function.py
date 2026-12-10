@@ -5,8 +5,6 @@ from ..variables.variables import Expresion, var
 __all__ = [
     "function"
 ]
-def expfunc_op(object):
-    return isinstance(object, function) or isinstance(object, int) or isinstance(object, float) or isinstance(object, var) or isinstance(object, Expresion)
 
 class Function:
     def __repr__(self):
