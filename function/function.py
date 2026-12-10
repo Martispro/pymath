@@ -5,6 +5,8 @@ from ..variables.variables import Expresion, var
 __all__ = [
     "function"
 ]
+def expfunc_op(object):
+    return isinstance(object, function) or isinstance(object, int) or isinstance(object, float) or isinstance(object, var) or isinstance(object, Expresion)
 
 class Function:
     def __call__(self, *values):
@@ -49,6 +51,55 @@ class exfunction(Function):
             raise ValueError("There are more values than variables in the function.")
 
         return self.expresion.eval(values)
+
+    def __add__(self, other):
+        return operate_expfunc(self, other, "+")
+
+    def __radd__(self, other):
+        return operate_expfunc(self, other, "+", True)
+
+    def __sub__(self, other):
+        return operate_expfunc(self, other, "-")
+
+    def __rsub__(self, other):
+        return operate_expfunc(self, other, "-", True)
+
+    def __mul__(self, other):
+        return operate_expfunc(self, other, "*")
+
+    def __rmul__(self, other):
+        return operate_expfunc(self, other, "*", True)
+
+    def __truediv__(self, other):
+        return operate_expfunc(self, other, "/")
+
+    def __rtruediv__(self, other):
+        return operate_expfunc(self, other, "/", True)
+
+    def __pow__(self, other):
+        return operate_expfunc(self, other, "**")
+
+    def __rpow__(self, other):
+        return operate_expfunc(self, other, "**", True)
+
+def operate_expfunc(a, b, operation, r=False):    
+    if isinstance(b, int) or isinstance(b, float) or isinstance(b, Expresion):
+        if r:
+            return exfunction(Expresion(operation, b, a), a.variables)
+        return exfunction(Expresion(operation, a, b), a.variables)
+    elif isinstance(b, var):
+        variables = a.variables
+        if not b.name in variables:
+            variables.extend(b.name)
+        if r:
+            return exfunction(Expresion(operation, b, a), variables)
+        return exfunction(Expresion(operation, a, b), variables)
+    elif isinstance(b, function):
+        if r:
+            return exfunction(Expresion(operation, b.expresion, a.expresion), list(dict.fromkeys(a.variables + b.variables)))
+        return exfunction(Expresion(operation, a.expresion, b.expresion), list(dict.fromkeys(a.variables + b.variables)))
+    else:
+        return NotImplemented
 
 def function(expresion, *variables):
     if len(variables) < 1:
