@@ -98,10 +98,12 @@ class Expresion:
             b = self.b.eval(values=values)
 
         if isinstance(self.a, var):
-            a = values[self.a.name]
+            if self.a.name in values.keys():
+                a = values[self.a.name]
 
         if isinstance(self.b, var):
-            b = values[self.b.name]
+            if self.b.name in values.keys():
+                b = values[self.b.name]
 
         return simple_calc(a, b, self.operation)
     
@@ -150,6 +152,18 @@ class Expresion:
     def __rtruediv__(self, other):
         if temp_accepted(other):
             return Expresion("/", other, self)
+        else:
+            return NotImplemented
+
+    def __pow__(self, other):
+        if temp_accepted(other):
+            return Expresion("**", self, other)
+        else:
+            return NotImplemented
+
+    def __rpow__(self, other):
+        if temp_accepted(other):
+            return Expresion("**", other, self)
         else:
             return NotImplemented
 
