@@ -6,6 +6,7 @@ from .variables import *
 
 x = var("x")
 y = var("y")
+z = var("z")
 
 a = matrix([[1, 2], [3, 4]])
 b = identity(2)
@@ -16,6 +17,8 @@ f = function("3*x+2", "x")
 g = function("3*x*y + x + y", "x", "y")
 h = function(3*x + 3, x)
 s = function(3*x + 3*y, y, x)
+
+l = s + z
 
 print(f)
 print(h)

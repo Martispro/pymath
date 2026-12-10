@@ -137,9 +137,9 @@ def operate_expfunc(a, b, operation, r=False):
             return exfunction(Expresion(operation, b, a.expresion), a.variables)
         return exfunction(Expresion(operation, a.expresion, b), a.variables)
     elif isinstance(b, var):
-        variables = a.variables
+        variables = list(a.variables)
         if not b.name in variables:
-            variables.extend(b.name)
+            variables.append(b)
         if r:
             return exfunction(Expresion(operation, b, a.expresion), variables)
         return exfunction(Expresion(operation, a.expresion, b), variables)
