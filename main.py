@@ -18,10 +18,11 @@ g = function("3*x*y + x + y", "x", "y")
 h = function(3*x + 3, x)
 s = function(3*x + 3*y, y, x)
 
-l = s + z
+l = s + 3*z
 
 print(f)
 print(h)
+print(l)
 print("La función f en 5 vale: ", f(5))
 print("La función g en 1 y 2 vale: ", g(1, 2))
 print("La funcion h en 6:", h(6))

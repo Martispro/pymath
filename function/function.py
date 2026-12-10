@@ -132,39 +132,49 @@ def uni_list(a, b):
     return resul
 
 def operate_expfunc(a, b, operation, r=False):    
-    if isinstance(b, int) or isinstance(b, float) or isinstance(b, Expresion):
+    if isinstance(b, int) or isinstance(b, float):
         if r:
-            return exfunction(Expresion(operation, b, a.expresion), a.variables)
-        return exfunction(Expresion(operation, a.expresion, b), a.variables)
+            return exfunction(Expresion(operation, b, a.expresion, a.variables), a.variables)
+        return exfunction(Expresion(operation, a.expresion, b, a.variables), a.variables)
     elif isinstance(b, var):
         variables = list(a.variables)
         if not b.name in variables:
             variables.append(b)
         if r:
-            return exfunction(Expresion(operation, b, a.expresion), variables)
-        return exfunction(Expresion(operation, a.expresion, b), variables)
-    elif isinstance(b, Function):
+            return exfunction(Expresion(operation, b, a.expresion, variables), variables)
+        return exfunction(Expresion(operation, a.expresion, b, variables), variables)
+    elif isinstance(b,Expresion):
+        variables = uni_list(a.variables, b.variables)
         if r:
-            return exfunction(Expresion(operation, b.expresion, a.expresion), uni_list(a.variables, b.variables))
-        return exfunction(Expresion(operation, a.expresion, b.expresion), uni_list(a.variables, b.variables))
+            return exfunction(Expresion(operation, b, a.expresion, variables), variables)
+        return exfunction(Expresion(operation, a.expresion, b, variables), variables)
+    elif isinstance(b, Function):
+        variables = uni_list(a.variables, b.variables)
+        if r:
+            return exfunction(Expresion(operation, b.expresion, a.expresion, variables), variables)
+        return exfunction(Expresion(operation, a.expresion, b.expresion, variables), variables)
     else:
         return NotImplemented
 
 def operate_strfunc(a, b, operation, r=False):
-    if isinstance(b, int) or isinstance(b, float) or isinstance(b, Expresion):
+    if isinstance(b, int) or isinstance(b, float):
         if r:
-            return exfunction(f"{a.expresion}{operation}{b.expresion}", a.variables)
-        return exfunction(f"{a.expresion}{operation}{b.expresion}", a.variables)
+            return exfunction(f"{b}{operation}{a.expresion}", a.variables)
+        return exfunction(f"{a.expresion}{operation}{b}", a.variables)
     elif isinstance(b, var):
         variables = a.variables
         if not b.name in variables:
             variables.extend(b.name)
         if r:
-            return exfunction(f"{a.expresion}{operation}{b.expresion}", variables)
-        return exfunction(f"{a.expresion}{operation}{b.expresion}", variables)
+            return exfunction(f"{b}{operation}{a.expresion}", variables)
+        return exfunction(f"{a.expresion}{operation}{b}", variables)
+    elif isinstance(b, Expresion):
+        if r:
+            return exfunction(f"{b}{operation}{a.expresion}", uni_list(a.variables, b.variables))
+        return exfunction(f"{a.expresion}{operation}{b}", uni_list(a.variables, b.variables))
     elif isinstance(b, Function):
         if r:
-            return exfunction(f"{a.expresion}{operation}{b.expresion}", uni_list(a.variables, b.variables))
+            return exfunction(f"{b.expresion}{operation}{a.expresion}", uni_list(a.variables, b.variables))
         return exfunction(f"{a.expresion}{operation}{b.expresion}", uni_list(a.variables, b.variables))
     else:
         return NotImplemented
