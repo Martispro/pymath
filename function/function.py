@@ -8,7 +8,7 @@ __all__ = [
 
 class Function:
     def __call__(self, *values):
-        if len(values) != len(self.variables):
+        if len(values) > len(self.variables):
             raise ValueError("the number of parameters is incorrect.")
 
         substitutions = {key: value for key, value in zip(self.variables, values)}
@@ -45,10 +45,7 @@ class exfunction(Function):
         self.variables = [i.name for i in variables]
 
     def eval(self, values: dict):
-        if len(values) < len(self.variables):
-            #solucionar en caso que se trate de un tipo Expresion
-            return function(_substitute(expresion=self.expresion, values=values), [i for i in self.variables if not i in values.keys()])
-        elif len(values) > len(self.variables):
+        if len(values) > len(self.variables):
             raise ValueError("There are more values than variables in the function.")
 
         return self.expresion.eval(values)
