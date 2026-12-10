@@ -40,6 +40,37 @@ class strfunction(Function):
             raise ValueError("There are more values than variables in the function.")
 
         return evaluate(_substitute(expresion=self.postfix, values=values))
+    
+    def __add__(self, other):
+        return operate_strfunc(self, other, "+")
+
+    def __radd__(self, other):
+        return operate_strfunc(self, other, "+", True)
+
+    def __sub__(self, other):
+        return operate_strfunc(self, other, "-")
+
+    def __rsub__(self, other):
+        return operate_strfunc(self, other, "-", True)
+
+    def __mul__(self, other):
+        return operate_strfunc(self, other, "*")
+
+    def __rmul__(self, other):
+        return operate_strfunc(self, other, "*", True)
+
+    def __truediv__(self, other):
+        return operate_strfunc(self, other, "/")
+
+    def __rtruediv__(self, other):
+        return operate_strfunc(self, other, "/", True)
+    
+    def __pow__(self, other):
+        return operate_strfunc(self, other, "**")
+
+    def __rpow__(self, other):
+        return operate_strfunc(self, other, "**", True)
+
 
 class exfunction(Function):
     def __init__(self, expresion: Expresion, variables: list):
@@ -85,19 +116,38 @@ class exfunction(Function):
 def operate_expfunc(a, b, operation, r=False):    
     if isinstance(b, int) or isinstance(b, float) or isinstance(b, Expresion):
         if r:
-            return exfunction(Expresion(operation, b, a), a.variables)
-        return exfunction(Expresion(operation, a, b), a.variables)
+            return exfunction(Expresion(operation, b, a.expresion), a.variables)
+        return exfunction(Expresion(operation, a.expresion, b), a.variables)
     elif isinstance(b, var):
         variables = a.variables
         if not b.name in variables:
             variables.extend(b.name)
         if r:
-            return exfunction(Expresion(operation, b, a), variables)
-        return exfunction(Expresion(operation, a, b), variables)
+            return exfunction(Expresion(operation, b, a.expresion), variables)
+        return exfunction(Expresion(operation, a.expresion, b), variables)
     elif isinstance(b, function):
         if r:
             return exfunction(Expresion(operation, b.expresion, a.expresion), list(dict.fromkeys(a.variables + b.variables)))
         return exfunction(Expresion(operation, a.expresion, b.expresion), list(dict.fromkeys(a.variables + b.variables)))
+    else:
+        return NotImplemented
+
+def operate_strfunc(a, b, operation, r=False):
+    if isinstance(b, int) or isinstance(b, float) or isinstance(b, Expresion):
+        if r:
+            return exfunction(f"{a.expresion}{operation}{b.expresion}", a.variables)
+        return exfunction(f"{a.expresion}{operation}{b.expresion}", a.variables)
+    elif isinstance(b, var):
+        variables = a.variables
+        if not b.name in variables:
+            variables.extend(b.name)
+        if r:
+            return exfunction(f"{a.expresion}{operation}{b.expresion}", variables)
+        return exfunction(f"{a.expresion}{operation}{b.expresion}", variables)
+    elif isinstance(b, function):
+        if r:
+            return exfunction(f"{a.expresion}{operation}{b.expresion}", list(dict.fromkeys(a.variables + b.variables)))
+        return exfunction(f"{a.expresion}{operation}{b.expresion}", list(dict.fromkeys(a.variables + b.variables)))
     else:
         return NotImplemented
 
