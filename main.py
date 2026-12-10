@@ -27,10 +27,11 @@ print(s)
 print(s(2, 3))
 print(s.variables)
 print(s(2))
+print(h+s)
 print()
 
 t = 3+2*x
-p = 3*x + 3*y
+p = 3*x + 3*y + 3*x
 print(t)
 print(t.eval({"x": 3}))
 print(p)

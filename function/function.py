@@ -9,17 +9,6 @@ def expfunc_op(object):
     return isinstance(object, function) or isinstance(object, int) or isinstance(object, float) or isinstance(object, var) or isinstance(object, Expresion)
 
 class Function:
-    def __call__(self, *values):
-        if len(values) > len(self.variables):
-            raise ValueError("the number of parameters is incorrect.")
-
-        substitutions = {key: value for key, value in zip(self.variables, values)}
-
-        return self.eval(substitutions)
-
-    def __str__(self):
-        return f"{", ".join(self.variables)} -> {self.expresion}"
-
     def __repr__(self):
         return f"function({self.expresion} with respect to {self.variables})"
 
@@ -40,6 +29,14 @@ class strfunction(Function):
             raise ValueError("There are more values than variables in the function.")
 
         return evaluate(_substitute(expresion=self.postfix, values=values))
+
+    def __call__(self, *values):
+        if len(values) > len(self.variables):
+            raise ValueError("the number of parameters is incorrect.")
+
+        substitutions = {key: value for key, value in zip(self.variables, values)}
+
+        return self.eval(substitutions)
     
     def __add__(self, other):
         return operate_strfunc(self, other, "+")
@@ -71,17 +68,27 @@ class strfunction(Function):
     def __rpow__(self, other):
         return operate_strfunc(self, other, "**", True)
 
+    def __str__(self):
+        return f"{", ".join(self.variables)} -> {self.expresion}"
 
 class exfunction(Function):
     def __init__(self, expresion: Expresion, variables: list):
         self.expresion = expresion
-        self.variables = [i.name for i in variables]
+        self.variables = variables
 
     def eval(self, values: dict):
         if len(values) > len(self.variables):
             raise ValueError("There are more values than variables in the function.")
 
         return self.expresion.eval(values)
+
+    def __call__(self, *values):
+        if len(values) > len(self.variables):
+            raise ValueError("the number of parameters is incorrect.")
+
+        substitutions = {key.name: value for key, value in zip(self.variables, values)}
+
+        return self.eval(substitutions)
 
     def __add__(self, other):
         return operate_expfunc(self, other, "+")
@@ -113,6 +120,17 @@ class exfunction(Function):
     def __rpow__(self, other):
         return operate_expfunc(self, other, "**", True)
 
+    def __str__(self):
+        return f"{", ".join(map(lambda x: x.name, self.variables))} -> {self.expresion}"
+
+def uni_list(a, b):
+    resul = list(a)
+    for i in b:
+        if not i in resul:
+            resul.append(i)
+
+    return resul
+
 def operate_expfunc(a, b, operation, r=False):    
     if isinstance(b, int) or isinstance(b, float) or isinstance(b, Expresion):
         if r:
@@ -125,10 +143,10 @@ def operate_expfunc(a, b, operation, r=False):
         if r:
             return exfunction(Expresion(operation, b, a.expresion), variables)
         return exfunction(Expresion(operation, a.expresion, b), variables)
-    elif isinstance(b, function):
+    elif isinstance(b, Function):
         if r:
-            return exfunction(Expresion(operation, b.expresion, a.expresion), list(dict.fromkeys(a.variables + b.variables)))
-        return exfunction(Expresion(operation, a.expresion, b.expresion), list(dict.fromkeys(a.variables + b.variables)))
+            return exfunction(Expresion(operation, b.expresion, a.expresion), uni_list(a.variables, b.variables))
+        return exfunction(Expresion(operation, a.expresion, b.expresion), uni_list(a.variables, b.variables))
     else:
         return NotImplemented
 
@@ -144,10 +162,10 @@ def operate_strfunc(a, b, operation, r=False):
         if r:
             return exfunction(f"{a.expresion}{operation}{b.expresion}", variables)
         return exfunction(f"{a.expresion}{operation}{b.expresion}", variables)
-    elif isinstance(b, function):
+    elif isinstance(b, Function):
         if r:
-            return exfunction(f"{a.expresion}{operation}{b.expresion}", list(dict.fromkeys(a.variables + b.variables)))
-        return exfunction(f"{a.expresion}{operation}{b.expresion}", list(dict.fromkeys(a.variables + b.variables)))
+            return exfunction(f"{a.expresion}{operation}{b.expresion}", uni_list(a.variables, b.variables))
+        return exfunction(f"{a.expresion}{operation}{b.expresion}", uni_list(a.variables, b.variables))
     else:
         return NotImplemented
 
