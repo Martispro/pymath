@@ -17,6 +17,7 @@ print(t.eval({"x": 3}))
 print(p)
 print(p.eval({"x": 2, "y": 3}))
 print(p.eval({"x": 3}))
+print(t.eval({x: p}))
 
 print(a)
 print()
